@@ -30,7 +30,8 @@ class TotpController extends Controller
 
     public function confirm(Request $request): RedirectResponse
     {
-        $user = $request->user();
+        // El último código usado se lee del master (nunca de la réplica) para evitar reutilizarlo por lag.
+        $user = \App\Models\User::onWriteConnection()->findOrFail($request->user()->id);
         $request->validate(['code' => ['required', 'digits:6']]);
 
         $ts = Totp::verify($user->two_factor_secret, (string) $request->input('code'), $user->two_factor_last_ts);
@@ -58,7 +59,8 @@ class TotpController extends Controller
 
     public function verify(Request $request): RedirectResponse
     {
-        $user = $request->user();
+        // El último código usado se lee del master (nunca de la réplica) para evitar reutilizarlo por lag.
+        $user = \App\Models\User::onWriteConnection()->findOrFail($request->user()->id);
         $request->validate(['code' => ['required', 'digits:6']]);
 
         $ts = Totp::verify($user->two_factor_secret, (string) $request->input('code'), $user->two_factor_last_ts);

@@ -28,6 +28,7 @@ class TotpTest extends TestCase
         $code = Totp::code($user->two_factor_secret);
         $this->post(route('totp.confirm'), ['code' => '000000'])->assertSessionHasErrors('code');
         $this->post(route('totp.confirm'), ['code' => $code])->assertRedirect(route('dashboard', absolute: false));
+        $user->refresh();
         $this->get('/dashboard')->assertOk();
 
         $this->flushSession();
