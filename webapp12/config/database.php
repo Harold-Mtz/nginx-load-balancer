@@ -74,7 +74,7 @@ return [
             'write' => [
                 'host' => [env('DB_WRITE_HOST', env('DB_HOST', '127.0.0.1'))],
             ],
-            'sticky' => true,
+            'sticky' => false,
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'laravel'),
             'username' => env('DB_USERNAME', 'root'),
